@@ -26,6 +26,6 @@ jobs:
           OUTPUT="$RUNNER_TEMP/ClockSpeed.dylib"
           xcrun --sdk iphoneos clang++ -arch arm64 -miphoneos-version-min=14.0 \
             -isysroot "$SDKROOT" -fobjc-arc -fvisibility=hidden -dynamiclib \
-            ClockSpeed.mm -framework UIKit -framework Foundation -o "$OUTPUT"
+            ClockSpeed.mm -framework UIKit -framework Foundation -framework CoreGraphics -o "$OUTPUT"
           xcrun lipo -verify_arch arm64 "$OUTPUT"
           file "$OUTPUT"
