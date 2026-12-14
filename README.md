@@ -4,7 +4,12 @@ Experimental iOS clock scaling for timing tests in apps you own or are explicitl
 
 ## Status
 
-This is the initial public source snapshot. No prebuilt binaries, third-party app packages, or original private history are included. The public snapshot has not been built or run on an iOS device. There is no claimed production adoption or compatibility guarantee.
+This is the initial public source snapshot. No prebuilt binaries, third-party app packages, or original private history are included. The GitHub Actions build has passed; see the verified configuration below. It has not been run on an iOS device. There is no claimed production adoption or compatibility guarantee.
+
+## Build verification
+
+- [GitHub Actions run #4](https://github.com/yayoi325/ClockSpeed-OSS/actions/runs/49299603665) passed on 2026-12-14 for commit `a346b23`: Xcode 16.4, iPhoneOS SDK 18.5, arm64 compile and link. CI also checked the generated Mach-O dynamic library's architecture.
+- This verifies only the build. Device behavior, arm64e, and the separate Theos build path were not tested. The workflow does not publish binaries.
 
 ## Development
 
