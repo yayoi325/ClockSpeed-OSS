@@ -1,0 +1,31 @@
+name: iOS build check
+on:
+  push:
+    branches: [main]
+    paths: ['ClockSpeed.mm', '.github/workflows/ios-build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios-arm64:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile and link (iPhoneOS arm64)
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          SDKROOT="$(xcrun --sdk iphoneos --show-sdk-path)"
+          OUTPUT="$RUNNER_TEMP/ClockSpeed.dylib"
+          xcrun --sdk iphoneos clang++ -arch arm64 -miphoneos-version-min=14.0 \
+            -isysroot "$SDKROOT" -fobjc-arc -fvisibility=hidden -dynamiclib \
+            ClockSpeed.mm -framework UIKit -framework Foundation -o "$OUTPUT"
+          xcrun lipo -verify_arch arm64 "$OUTPUT"
+          file "$OUTPUT"
