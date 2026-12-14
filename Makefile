@@ -8,6 +8,6 @@ LIBRARY_NAME := ClockSpeed
 ClockSpeed_FILES := ClockSpeed.mm
 ClockSpeed_CFLAGS := -fobjc-arc -fvisibility=hidden
 ClockSpeed_CCFLAGS := -fobjc-arc -fvisibility=hidden
-ClockSpeed_FRAMEWORKS := UIKit Foundation
+ClockSpeed_FRAMEWORKS := UIKit Foundation CoreGraphics
 
 include $(THEOS_MAKE_PATH)/library.mk
