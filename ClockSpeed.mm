@@ -24,6 +24,7 @@
 #import <mach-o/dyld.h>
 #import <mach-o/nlist.h>
 #import <mach/mach.h>
+#import <mach/mach_time.h>
 
 // -----------------------------------------------------------------------------
 // Compatibility fallbacks
