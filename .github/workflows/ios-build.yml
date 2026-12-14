@@ -27,5 +27,5 @@ jobs:
           xcrun --sdk iphoneos clang++ -arch arm64 -miphoneos-version-min=14.0 \
             -isysroot "$SDKROOT" -fobjc-arc -fvisibility=hidden -dynamiclib \
             ClockSpeed.mm -framework UIKit -framework Foundation -framework CoreGraphics -o "$OUTPUT"
-          xcrun lipo -verify_arch arm64 "$OUTPUT"
+          test "$(xcrun lipo -archs "$OUTPUT")" = arm64
           file "$OUTPUT"
